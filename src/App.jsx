@@ -4,16 +4,12 @@ import HeroSlider from './components/HeroSlider';
 import {
   ArrowRightIcon,
   CheckIcon,
-  DumbbellIcon,
-  FlameIcon,
   InstagramIcon,
-  TargetIcon,
   YouTubeIcon,
 } from './components/Icons';
 import MacroCalculator from './components/MacroCalculator';
 import Navbar from './components/Navbar';
 import {
-  PHILOSOPHY_PILLARS,
   PROGRAMS,
   TRAINER_PROFILE,
   TRANSFORMATIONS,
@@ -23,12 +19,6 @@ import { useScrollReveal } from './hooks/useScrollReveal';
 
 const PROGRAM_CATEGORIES = ['All', '1-on-1 Coaching', 'Online Hybrid', 'Athletic Prep'];
 const CURRENT_YEAR = new Date().getFullYear();
-
-const PILLAR_ICONS = {
-  biomechanics: <TargetIcon size={20} />,
-  nutrition: <FlameIcon size={20} />,
-  progression: <DumbbellIcon size={20} />,
-};
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -76,12 +66,6 @@ export default function App() {
             <h2 className="section-title reveal-item reveal-stagger-1">
               Stage-Tested Physique. World-Record Strength.
             </h2>
-            <p className="section-subtitle reveal-item reveal-stagger-2">
-              I&apos;m <strong>Rao Jigar</strong> (<strong>{TRAINER_PROFILE.handle}</strong>)—with{' '}
-              <strong>{TRAINER_PROFILE.experienceYears}+ years</strong> of hands-on coaching, I
-              combine competitive Classic Physique conditioning with powerlifting strength so you
-              build a lean, pain-free physique without crash diets.
-            </p>
 
             <div className="clean-honors-list">
               {TROPHIES.map((trophy, idx) => (
@@ -92,15 +76,6 @@ export default function App() {
                   <span className="clean-honor-year">{trophy.year}</span>
                   <span className="clean-honor-title">{trophy.title}</span>
                   <span className="clean-honor-sub">{trophy.subtitle}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="clean-pillars-row reveal-item reveal-stagger-4">
-              {PHILOSOPHY_PILLARS.map((pillar) => (
-                <div key={pillar.id} className="clean-pillar-item">
-                  <span className="clean-pillar-icon">{PILLAR_ICONS[pillar.id]}</span>
-                  <span>{pillar.title}</span>
                 </div>
               ))}
             </div>
@@ -118,9 +93,6 @@ export default function App() {
           <div className="section-header reveal-item reveal-stagger-1">
             <div className="section-eyebrow">Training Tracks</div>
             <h2 className="section-title">Coaching Built Around Your Goal</h2>
-            <p className="section-subtitle">
-              Train face-to-face in Bhavnagar or follow a structured online program anywhere in the world.
-            </p>
           </div>
 
           <div className="filter-tabs reveal-item reveal-stagger-2" role="tablist" aria-label="Filter training programs">
@@ -196,9 +168,6 @@ export default function App() {
           <div className="section-header reveal-item reveal-stagger-1">
             <div className="section-eyebrow">Proven Outcomes</div>
             <h2 className="section-title">Real Clients. Measurable Results.</h2>
-            <p className="section-subtitle">
-              Strength numbers, waistlines, and energy levels—tracked week by week.
-            </p>
           </div>
 
           <div className="results-grid">
@@ -247,9 +216,6 @@ export default function App() {
           <div className="footer-top">
             <div className="footer-brand">
               <div className="footer-brand-name">TRAIN WITH JIGAR</div>
-              <p className="footer-brand-sub">
-                Gujrat Keshari COC 2026 • Classic Physique &amp; Strength Coaching · Bhavnagar, Gujarat
-              </p>
             </div>
 
             <nav className="footer-links" aria-label="Footer navigation">
@@ -289,7 +255,6 @@ export default function App() {
             <div className="footer-copy">
               © {CURRENT_YEAR} <strong>TRAIN WITH JIGAR</strong>. All rights reserved.
             </div>
-            <div className="footer-tag">#TrainWithJigar</div>
           </div>
         </div>
       </footer>
