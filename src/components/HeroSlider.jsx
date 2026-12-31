@@ -29,7 +29,7 @@ export default function HeroSlider() {
               {slide.badge}
             </div>
 
-            <h1 className="hero-title">
+            <h1 className="hero-title" style={{ marginBottom: '22px' }}>
               <span className="hero-title-line anim-slide-up anim-delay-2">
                 {slide.headlineLine1}
               </span>
@@ -38,11 +38,7 @@ export default function HeroSlider() {
               </span>
             </h1>
 
-            <p className="hero-description anim-slide-up anim-delay-4">
-              {slide.description}
-            </p>
-
-            <div className="hero-cta-group anim-slide-up anim-delay-5">
+            <div className="hero-cta-group anim-slide-up anim-delay-4">
               <a href="#contact" className="btn btn-primary">
                 Book Free Consultation <ArrowRightIcon />
               </a>
