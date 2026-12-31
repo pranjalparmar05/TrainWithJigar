@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import logoImg from '../assets/jigar-real-1.jpg';
 import { CloseIcon, MenuIcon } from './Icons';
 
 const NAV_LINKS = [
@@ -23,10 +24,12 @@ export default function Navbar() {
     <>
       <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container navbar-inner">
-          <a href="#top" className="brand-logo" aria-label="Jigar Performance Home">
-            <span className="brand-mark">J</span>
+          <a href="#top" className="brand-logo" aria-label="Train With Jigar Home">
+            <span className="brand-mark">
+              <img src={logoImg} alt="Train With Jigar logo" />
+            </span>
             <span className="brand-text">
-              <span className="brand-name">JIGAR</span>
+              <span className="brand-name">TRAIN WITH JIGAR</span>
               <span className="brand-tag">Strength &amp; Conditioning</span>
             </span>
           </a>
