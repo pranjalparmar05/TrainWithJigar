@@ -6,7 +6,9 @@ import {
   CheckIcon,
   DumbbellIcon,
   FlameIcon,
+  InstagramIcon,
   TargetIcon,
+  YouTubeIcon,
 } from './components/Icons';
 import MacroCalculator from './components/MacroCalculator';
 import Navbar from './components/Navbar';
@@ -241,16 +243,53 @@ export default function App() {
 
       {/* Footer */}
       <footer className="footer">
-        <div className="container footer-inner">
-          <div className="footer-copy">
-            © {CURRENT_YEAR} <strong>JIGAR</strong> Performance Coaching. All rights reserved.
+        <div className="container">
+          <div className="footer-top">
+            <div className="footer-brand">
+              <div className="footer-brand-name">TRAIN WITH JIGAR</div>
+              <p className="footer-brand-sub">
+                Gujrat Keshari COC 2026 • Classic Physique &amp; Strength Coaching · Bhavnagar, Gujarat
+              </p>
+            </div>
+
+            <nav className="footer-links" aria-label="Footer navigation">
+              <a href="#about">About</a>
+              <a href="#programs">Programs</a>
+              <a href="#results">Results</a>
+              <a href="#calculator">Macro Calc</a>
+              <a href="#contact">Contact</a>
+            </nav>
+
+            <div className="footer-socials">
+              <a
+                href={TRAINER_PROFILE.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="social-btn"
+                aria-label="Follow Jigar on Instagram"
+                title="Instagram @jigar_fitness_03"
+              >
+                <InstagramIcon size={18} />
+                <span>@jigar_fitness_03</span>
+              </a>
+              <a
+                href={TRAINER_PROFILE.youtube}
+                target="_blank"
+                rel="noreferrer"
+                className="social-icon-btn"
+                aria-label="Jigar YouTube Channel"
+                title="YouTube @jp_Barot_fitness"
+              >
+                <YouTubeIcon size={18} />
+              </a>
+            </div>
           </div>
-          <div className="footer-links">
-            <a href="#about">About</a>
-            <a href="#programs">Programs</a>
-            <a href="#results">Results</a>
-            <a href="#calculator">Macro Calc</a>
-            <a href="#contact">Contact</a>
+
+          <div className="footer-bottom">
+            <div className="footer-copy">
+              © {CURRENT_YEAR} <strong>TRAIN WITH JIGAR</strong>. All rights reserved.
+            </div>
+            <div className="footer-tag">#TrainWithJigar</div>
           </div>
         </div>
       </footer>
