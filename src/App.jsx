@@ -17,6 +17,7 @@ import {
   TRANSFORMATIONS,
   TROPHIES,
 } from './data/portfolioData';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 const PROGRAM_CATEGORIES = ['All', '1-on-1 Coaching', 'Online Hybrid', 'Athletic Prep'];
 const CURRENT_YEAR = new Date().getFullYear();
@@ -30,6 +31,9 @@ const PILLAR_ICONS = {
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProgram, setSelectedProgram] = useState(PROGRAMS[0].title);
+  const [aboutRef, aboutInView] = useScrollReveal();
+  const [programsRef, programsInView] = useScrollReveal();
+  const [resultsRef, resultsInView] = useScrollReveal();
 
   const filteredPrograms =
     activeCategory === 'All'
@@ -52,9 +56,13 @@ export default function App() {
       <HeroSlider />
 
       {/* About / Method Section — Clean Editorial Layout */}
-      <section id="about" className="section about-section">
+      <section
+        id="about"
+        ref={aboutRef}
+        className={`section about-section reveal-section ${aboutInView ? 'in-view' : ''}`}
+      >
         <div className="container about-grid">
-          <div className="about-media-clean">
+          <div className="about-media-clean reveal-left">
             <img
               src={TRAINER_PROFILE.aboutImage}
               alt="Jigar posing — Classic Physique Champion"
@@ -62,9 +70,11 @@ export default function App() {
           </div>
 
           <div className="about-content-clean">
-            <div className="section-eyebrow">About Jigar</div>
-            <h2 className="section-title">Stage-Tested Physique. World-Record Strength.</h2>
-            <p className="section-subtitle">
+            <div className="section-eyebrow reveal-item reveal-stagger-1">About Jigar</div>
+            <h2 className="section-title reveal-item reveal-stagger-1">
+              Stage-Tested Physique. World-Record Strength.
+            </h2>
+            <p className="section-subtitle reveal-item reveal-stagger-2">
               I&apos;m <strong>Rao Jigar</strong> (<strong>{TRAINER_PROFILE.handle}</strong>)—with{' '}
               <strong>{TRAINER_PROFILE.experienceYears}+ years</strong> of hands-on coaching, I
               combine competitive Classic Physique conditioning with powerlifting strength so you
@@ -72,8 +82,11 @@ export default function App() {
             </p>
 
             <div className="clean-honors-list">
-              {TROPHIES.map((trophy) => (
-                <div key={trophy.title} className="clean-honor-row">
+              {TROPHIES.map((trophy, idx) => (
+                <div
+                  key={trophy.title}
+                  className={`clean-honor-row reveal-item reveal-stagger-${Math.min(idx + 1, 4)}`}
+                >
                   <span className="clean-honor-year">{trophy.year}</span>
                   <span className="clean-honor-title">{trophy.title}</span>
                   <span className="clean-honor-sub">{trophy.subtitle}</span>
@@ -81,7 +94,7 @@ export default function App() {
               ))}
             </div>
 
-            <div className="clean-pillars-row">
+            <div className="clean-pillars-row reveal-item reveal-stagger-4">
               {PHILOSOPHY_PILLARS.map((pillar) => (
                 <div key={pillar.id} className="clean-pillar-item">
                   <span className="clean-pillar-icon">{PILLAR_ICONS[pillar.id]}</span>
@@ -94,9 +107,13 @@ export default function App() {
       </section>
 
       {/* Programs Section */}
-      <section id="programs" className="section programs-section">
+      <section
+        id="programs"
+        ref={programsRef}
+        className={`section programs-section reveal-section ${programsInView ? 'in-view' : ''}`}
+      >
         <div className="container">
-          <div className="section-header">
+          <div className="section-header reveal-item reveal-stagger-1">
             <div className="section-eyebrow">Training Tracks</div>
             <h2 className="section-title">Coaching Built Around Your Goal</h2>
             <p className="section-subtitle">
@@ -104,7 +121,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="filter-tabs" role="tablist" aria-label="Filter training programs">
+          <div className="filter-tabs reveal-item reveal-stagger-2" role="tablist" aria-label="Filter training programs">
             {PROGRAM_CATEGORIES.map((category) => (
               <button
                 key={category}
@@ -120,10 +137,10 @@ export default function App() {
           </div>
 
           <div className="programs-grid">
-            {filteredPrograms.map((program) => (
+            {filteredPrograms.map((program, idx) => (
               <article
                 key={program.id}
-                className={`program-card ${program.featured ? 'featured' : ''}`}
+                className={`program-card reveal-item reveal-stagger-${Math.min(idx + 1, 4)} ${program.featured ? 'featured' : ''}`}
               >
                 <div>
                   <div className="program-top">
@@ -168,9 +185,13 @@ export default function App() {
       </section>
 
       {/* Results / Transformations Section */}
-      <section id="results" className="section">
+      <section
+        id="results"
+        ref={resultsRef}
+        className={`section reveal-section ${resultsInView ? 'in-view' : ''}`}
+      >
         <div className="container">
-          <div className="section-header">
+          <div className="section-header reveal-item reveal-stagger-1">
             <div className="section-eyebrow">Proven Outcomes</div>
             <h2 className="section-title">Real Clients. Measurable Results.</h2>
             <p className="section-subtitle">
@@ -179,8 +200,11 @@ export default function App() {
           </div>
 
           <div className="results-grid">
-            {TRANSFORMATIONS.map((item) => (
-              <article key={item.id} className="result-card">
+            {TRANSFORMATIONS.map((item, idx) => (
+              <article
+                key={item.id}
+                className={`result-card reveal-item reveal-stagger-${Math.min(idx + 1, 4)}`}
+              >
                 <div className="result-metrics">
                   <div>
                     <div className="metric-val">{item.metric1Val}</div>

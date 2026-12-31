@@ -438,7 +438,7 @@ textarea {
   white-space: nowrap;
 }
 
-/* Hero Slider & Text Animations */
+/* High-Class Animations & Scroll Reveals */
 .hero-title-line {
   display: block;
 }
@@ -446,7 +446,7 @@ textarea {
 @keyframes slideUpFade {
   0% {
     opacity: 0.15;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   100% {
     opacity: 1;
@@ -456,12 +456,33 @@ textarea {
 
 @keyframes imageReveal {
   0% {
-    opacity: 0.3;
-    transform: scale(0.98) translateY(6px);
+    opacity: 0.25;
+    transform: scale(0.96) translateY(8px);
   }
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 
@@ -475,7 +496,7 @@ textarea {
 }
 
 .anim-slide-up {
-  animation: slideUpFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .anim-delay-1 { animation-delay: 0.04s; }
@@ -485,7 +506,78 @@ textarea {
 .anim-delay-5 { animation-delay: 0.36s; }
 
 .anim-image-reveal {
-  animation: imageReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: imageReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-image-frame img {
+  animation: kenBurns 6s ease-out forwards;
+}
+
+.hero-title span {
+  background-size: 200% 200%;
+  animation: goldShimmer 5s ease infinite;
+}
+
+/* Scroll Reveal Classes for About, Programs, Results */
+.reveal-section .reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.reveal-section .reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.in-view .reveal-item,
+.reveal-section.in-view .reveal-left {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.reveal-stagger-1 { transition-delay: 0.06s; }
+.reveal-stagger-2 { transition-delay: 0.14s; }
+.reveal-stagger-3 { transition-delay: 0.22s; }
+.reveal-stagger-4 { transition-delay: 0.3s; }
+
+.clean-honor-row {
+  transition: background-color 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease;
+}
+
+.clean-honor-row:hover {
+  background-color: rgba(224, 179, 65, 0.05);
+  padding-left: 8px;
+  border-bottom-color: var(--border-strong);
+}
+
+.program-card:hover,
+.result-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.7), 0 0 28px -12px rgba(224, 179, 65, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide-up,
+  .anim-image-reveal,
+  .hero-image-frame img,
+  .hero-title span {
+    animation: none !important;
+  }
+  .reveal-section .reveal-item,
+  .reveal-section .reveal-left {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .slider-controls-bar {
