@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { HERO_SLIDES } from '../data/portfolioData';
-import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from './Icons';
+import { ArrowRightIcon } from './Icons';
 
 const SLIDE_INTERVAL_MS = 3000;
 
@@ -13,14 +13,6 @@ export default function HeroSlider() {
     }, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
   }, []);
-
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
-
-  const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-  };
 
   const slide = HERO_SLIDES[activeIndex];
 
@@ -85,53 +77,6 @@ export default function HeroSlider() {
             <div className="hero-image-frame">
               <img src={slide.image} alt={slide.imageAlt} />
             </div>
-          </div>
-        </div>
-
-        {/* Slider Controls & 3-Page Tabs */}
-        <div className="slider-controls-bar">
-          <div className="slider-tabs" role="tablist" aria-label="Hero slides">
-            {HERO_SLIDES.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`slider-tab ${isActive ? 'active' : ''}`}
-                  onClick={() => setActiveIndex(idx)}
-                >
-                  <span className="slider-tab-num">{item.indexLabel}</span>
-                  <span className="slider-tab-text">{item.tabLabel}</span>
-                  {isActive && (
-                    <span
-                      key={`prog-${activeIndex}`}
-                      className="slider-tab-progress"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="slider-arrows">
-            <button
-              type="button"
-              className="slider-arrow-btn"
-              onClick={goPrev}
-              aria-label="Previous slide"
-            >
-              <ChevronLeftIcon />
-            </button>
-            <button
-              type="button"
-              className="slider-arrow-btn"
-              onClick={goNext}
-              aria-label="Next slide"
-            >
-              <ChevronRightIcon />
-            </button>
           </div>
         </div>
       </div>
