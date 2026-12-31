@@ -7,7 +7,6 @@ import {
   DumbbellIcon,
   FlameIcon,
   TargetIcon,
-  TrophyIcon,
 } from './components/Icons';
 import MacroCalculator from './components/MacroCalculator';
 import Navbar from './components/Navbar';
@@ -51,26 +50,6 @@ export default function App() {
 
       {/* 3-Page Animated Hero Slider */}
       <HeroSlider />
-
-      {/* Specialties Strip */}
-      <div className="specialties-strip">
-        <div className="container">
-          <ul className="strip-list">
-            <li className="strip-item">
-              <TrophyIcon size={16} /> Gujrat Keshari COC 2026
-            </li>
-            <li className="strip-item">
-              <TrophyIcon size={16} /> Mr. Bhavnagar COC 2025
-            </li>
-            <li className="strip-item">
-              <DumbbellIcon size={16} /> Powerlifter &amp; World Record Holder
-            </li>
-            <li className="strip-item">
-              <FlameIcon size={16} /> #TrainWithJigar
-            </li>
-          </ul>
-        </div>
-      </div>
 
       {/* About / Method Section — Clean Editorial Layout */}
       <section id="about" className="section about-section">
