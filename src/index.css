@@ -656,13 +656,13 @@ textarea {
 
 /* About Section — Clean Editorial Single-Screen Layout */
 .about-section {
-  padding: 80px 0;
+  padding: 54px 0;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
-  gap: 56px;
+  gap: 48px;
   align-items: center;
 }
 
@@ -670,8 +670,8 @@ textarea {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  aspect-ratio: 4 / 4.8;
-  max-height: 490px;
+  aspect-ratio: 4 / 4.5;
+  max-height: 440px;
   width: 100%;
   background: var(--bg-card);
 }
@@ -689,50 +689,50 @@ textarea {
 }
 
 .clean-honors-list {
-  margin-top: 28px;
+  margin-top: 18px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .clean-honor-row {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 58px 1fr auto;
   align-items: center;
-  gap: 16px;
-  padding: 14px 0;
+  gap: 14px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .clean-honor-year {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent);
 }
 
 .clean-honor-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   letter-spacing: 0.03em;
   color: var(--text-primary);
 }
 
 .clean-honor-sub {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
 }
 
 .clean-pillars-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px 28px;
-  margin-top: 26px;
+  gap: 10px 18px;
+  margin-top: 18px;
 }
 
 .clean-pillar-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
+  gap: 7px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-primary);
 }
