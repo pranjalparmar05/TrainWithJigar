@@ -149,7 +149,7 @@ export default function App() {
                     className={`btn ${program.featured ? 'btn-primary' : 'btn-secondary'}`}
                     onClick={() => handleSelectProgram(program.title)}
                   >
-                    Select Plan <ArrowRightIcon size={16} />
+                    Inquiry Now <ArrowRightIcon size={16} />
                   </button>
                 </div>
               </article>
