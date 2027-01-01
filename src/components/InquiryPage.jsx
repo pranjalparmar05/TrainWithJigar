@@ -32,15 +32,18 @@ export default function InquiryPage({ initialPlan, onClose }) {
       lines.push(`*Message:* ${formData.message.trim()}`);
     }
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim()) return;
     const whatsappUrl = buildWhatsAppUrl();
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
+    const win = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      window.location.href = whatsappUrl;
+    }
   };
 
   return (
