@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PROGRAMS } from '../data/portfolioData';
 import { ArrowRightIcon, CheckIcon, ChevronLeftIcon } from './Icons';
 
+const WHATSAPP_NUMBER = '918401859710';
+
 export default function InquiryPage({ initialPlan, onClose }) {
   const [formData, setFormData] = useState({
     name: '',
@@ -13,9 +15,31 @@ export default function InquiryPage({ initialPlan, onClose }) {
 
   const selectedProgramObj = PROGRAMS.find((p) => p.title === formData.plan);
 
+  const buildWhatsAppUrl = () => {
+    const planText = selectedProgramObj
+      ? `${selectedProgramObj.title} (${selectedProgramObj.price} ${selectedProgramObj.unit})`
+      : formData.plan;
+
+    const lines = [
+      'Hello Coach Jigar, I would like to inquire about coaching:',
+      '',
+      `*Name:* ${formData.name.trim()}`,
+      `*Email:* ${formData.email.trim()}`,
+      `*Plan:* ${planText}`,
+    ];
+
+    if (formData.message.trim()) {
+      lines.push(`*Message:* ${formData.message.trim()}`);
+    }
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim()) return;
+    const whatsappUrl = buildWhatsAppUrl();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
@@ -49,12 +73,21 @@ export default function InquiryPage({ initialPlan, onClose }) {
               <h3>Inquiry Confirmed!</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '22px' }}>
                 Thank you, <strong>{formData.name}</strong>! Your inquiry for{' '}
-                <strong>{formData.plan}</strong> has been sent. Jigar will reply to{' '}
-                <strong>{formData.email}</strong> shortly.
+                <strong>{formData.plan}</strong> is ready in WhatsApp.
               </p>
-              <button type="button" className="btn btn-primary" onClick={onClose}>
-                Back to Home
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  Open WhatsApp <ArrowRightIcon size={18} />
+                </a>
+                <button type="button" className="btn btn-secondary" onClick={onClose}>
+                  Back to Home
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="inquiry-form">
