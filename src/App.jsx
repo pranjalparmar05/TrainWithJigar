@@ -179,36 +179,35 @@ export default function App() {
             <h2 className="section-title">Real Clients. Measurable Results.</h2>
           </div>
 
-          <div className="results-grid">
-            {TRANSFORMATIONS.map((item, idx) => (
-              <article
-                key={item.id}
-                className={`result-card reveal-item reveal-stagger-${Math.min(idx + 1, 4)}`}
-              >
-                <div className="result-metrics">
-                  <div>
-                    <div className="metric-val">{item.metric1Val}</div>
-                    <div className="metric-lbl">{item.metric1Lbl}</div>
+          <div className="results-marquee reveal-item reveal-stagger-2">
+            <div className="results-marquee-track">
+              {[...TRANSFORMATIONS, ...TRANSFORMATIONS].map((item, idx) => (
+                <article key={`${item.id}-${idx}`} className="result-card">
+                  <div className="result-metrics">
+                    <div>
+                      <div className="metric-val">{item.metric1Val}</div>
+                      <div className="metric-lbl">{item.metric1Lbl}</div>
+                    </div>
+                    <div>
+                      <div className="metric-val">{item.metric2Val}</div>
+                      <div className="metric-lbl">{item.metric2Lbl}</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="metric-val">{item.metric2Val}</div>
-                    <div className="metric-lbl">{item.metric2Lbl}</div>
-                  </div>
-                </div>
 
-                <p className="result-quote">&ldquo;{item.quote}&rdquo;</p>
+                  <p className="result-quote">&ldquo;{item.quote}&rdquo;</p>
 
-                <div className="result-client">
-                  <div>
-                    <div className="client-name">{item.client}</div>
-                    <div className="client-program">{item.program}</div>
+                  <div className="result-client">
+                    <div>
+                      <div className="client-name">{item.client}</div>
+                      <div className="client-program">{item.program}</div>
+                    </div>
+                    <div className="client-stars" aria-label="5 out of 5 stars">
+                      ★★★★★
+                    </div>
                   </div>
-                  <div className="client-stars" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -223,4 +223,37 @@ export const TRANSFORMATIONS = [
     quote:
       'With 60-hour workweeks I thought getting in shape was impossible. Three focused 45-minute sessions a week with Jigar completely changed my energy and posture.',
   },
+  {
+    id: 'kunal',
+    client: 'Kunal Gohil',
+    program: 'Physique & Power',
+    metric1Val: '+35 kg',
+    metric1Lbl: 'Bench Press PR',
+    metric2Val: '8%',
+    metric2Lbl: 'Stage Body Fat',
+    quote:
+      'Training with a Gujrat Keshari champion hits different. Jigar dialed in my peak week, posing transitions, and strength numbers for my very first Classic Physique show.',
+  },
+  {
+    id: 'sneha',
+    client: 'Sneha Patel',
+    program: '12-Week Recomp',
+    metric1Val: '-10.2 kg',
+    metric1Lbl: 'Fat Lost',
+    metric2Val: '+18 kg',
+    metric2Lbl: 'Squat Gain',
+    quote:
+      'No extreme cardio or starving. Jigar taught me how to track macros with home-cooked Gujarati food and lift with proper form without knee pain.',
+  },
+  {
+    id: 'devansh',
+    client: 'Devansh Jadeja',
+    program: 'Online Coaching',
+    metric1Val: '+5.1 kg',
+    metric1Lbl: 'Lean Mass',
+    metric2Val: '20 Wks',
+    metric2Lbl: 'Transformation',
+    quote:
+      'Every Sunday check-in kept me locked in. Jigar adjusted my volume and calories right before plateaus hit—best investment I have made in my health.',
+  },
 ];
