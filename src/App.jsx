@@ -7,6 +7,7 @@ import {
   InstagramIcon,
   YouTubeIcon,
 } from './components/Icons';
+import InquiryPage from './components/InquiryPage';
 import MacroCalculator from './components/MacroCalculator';
 import Navbar from './components/Navbar';
 import {
@@ -23,6 +24,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProgram, setSelectedProgram] = useState(PROGRAMS[0].title);
+  const [inquiryPlan, setInquiryPlan] = useState(null);
   const [aboutRef, aboutInView] = useScrollReveal();
   const [programsRef, programsInView] = useScrollReveal();
   const [resultsRef, resultsInView] = useScrollReveal();
@@ -34,11 +36,18 @@ export default function App() {
 
   const handleSelectProgram = (programTitle) => {
     setSelectedProgram(programTitle);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    setInquiryPlan(programTitle);
   };
+
+  if (inquiryPlan) {
+    return (
+      <InquiryPage
+        key={inquiryPlan}
+        initialPlan={inquiryPlan}
+        onClose={() => setInquiryPlan(null)}
+      />
+    );
+  }
 
   return (
     <div id="top">
